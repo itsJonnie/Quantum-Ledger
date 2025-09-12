@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quantum Ledger — Cyberpunk Crypto Dashboard</title>
+    <meta name="description" content="Real-time cryptocurrency dashboard powered by CoinGecko.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark">▮▮</span>
+        <h1>Quantum Ledger</h1>
+      </div>
+      <div class="header-actions">
+        <div id="authButtons" class="auth-buttons">
+          <button id="loginBtn" class="btn-secondary">Login</button>
+          <button id="registerBtn" class="btn-secondary">Register</button>
+        </div>
+        <div id="userMenu" class="user-menu" hidden>
+          <span id="welcomeText" class="welcome-text"></span>
+          <button id="favoritesBtn" class="btn-secondary">⭐ Favorites</button>
+          <button id="alertsBtn" class="btn-secondary">🔔 Alerts</button>
+          <button id="logoutBtn" class="btn-ghost">Logout</button>
+        </div>
+        <button id="artOfWarBtn" class="btn-primary" style="background: linear-gradient(45deg, #ff6b35, #f7931e); margin-right: 10px;">Art of War</button>
+        <button id="refreshBtn" class="btn-primary" aria-label="Refresh data">
+          Refresh
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="errorBanner" class="error-banner" hidden>
+        <div class="error-content">
+          <span class="error-icon">⚠️</span>
+          <p id="errorMessage">Unable to load data. Please try again.</p>
+          <button id="retryBtn" class="btn-ghost">Retry</button>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Global market statistics">
+        <article class="stat-card">
+          <h2>Total Market Cap</h2>
+          <p id="marketCap" class="stat-value" aria-live="polite">—</p>
+        </article>
+        <article class="stat-card">
+          <h2>24h Volume</h2>
+          <p id="volume24h" class="stat-value" aria-live="polite">—</p>
+        </article>
+        <article class="stat-card">
+          <h2>BTC Dominance</h2>
+          <p id="btcDominance" class="stat-value" aria-live="polite">—</p>
+        </article>
+      </section>
+
+      <section class="table-panel" aria-label="Top cryptocurrencies">
+        <div class="panel-header">
+          <h2>Top Cryptocurrencies</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>24h</th>
+                <th>Market Cap</th>
+                <th>24h Volume</th>
+                <th id="actionColumn" hidden>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="coinsTbody">
+              <tr class="skeleton-row"><td colspan="6">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- User Features Section (hidden by default) -->
+      <section id="userFeatures" class="user-features" hidden>
+        <div class="features-grid">
+          <div class="feature-panel">
+            <h3>⭐ My Favorites</h3>
+            <div id="favoritesList" class="favorites-list">
+              <p class="empty-state">No favorites yet. Click the ⭐ button on any coin to add it!</p>
+            </div>
+          </div>
+          
+          <div class="feature-panel">
+            <h3> Price Alerts</h3>
+            <div id="alertsList" class="alerts-list">
+              <p class="empty-state">No alerts set. Create one below!</p>
+            </div>
+            <div class="alert-form">
+              <h4>Create New Alert</h4>
+              <form id="alertForm">
+                <select id="alertCoin" required>
+                  <option value="">Select a coin...</option>
+                </select>
+                <input type="number" id="alertPrice" placeholder="Target price" step="0.01" required>
+                <select id="alertType" required>
+                  <option value="above">Price goes above</option>
+                  <option value="below">Price goes below</option>
+                </select>
+                <button type="submit" class="btn-primary">Create Alert</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Data from <a href="https://www.coingecko.com/" target="_blank" rel="noreferrer noopener">CoinGecko</a></p>
+    </footer>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
+
+

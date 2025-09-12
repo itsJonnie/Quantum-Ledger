@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art of War - Wall Street 1987</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+            color: #00ff00;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .wall-street-container {
+            position: relative;
+            min-height: 100vh;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 0, 0.1) 0%, transparent 50%),
+                linear-gradient(45deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+        }
+
+        .ticker-tape {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: #000;
+            border-bottom: 2px solid #00ff00;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .ticker-content {
+            display: flex;
+            animation: scroll 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-item {
+            color: #00ff00;
+            font-size: 14px;
+            margin-right: 50px;
+            font-weight: bold;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .header {
+            position: fixed;
+            top: 40px;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            border-bottom: 3px solid #ffd700;
+            z-index: 1000;
+        }
+
+        .header h1 {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            font-size: 2.5em;
+            font-family: 'Times New Roman', serif;
+            color: #f5f5f5;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+            background: #2c2c2c;
+            color: #f5f5f5;
+            border: 2px solid #666;
+            padding: 12px 24px;
+            font-family: 'Times New Roman', serif;
+            font-weight: normal;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+            box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-btn:hover {
+            background: #404040;
+            border-color: #888;
+            box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            transform: translateY(-50%) translateY(-1px);
+        }
+
+        .video-container {
+            margin-top: 140px;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 140px);
+            position: relative;
+            z-index: 50;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 80%;
+            max-width: 1200px;
+            background: #000;
+            border: 3px solid #ffd700;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            z-index: 100;
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+        }
+
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .matrix-column {
+            position: absolute;
+            top: -100px;
+            color: #00ff00;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+            animation: matrix-fall linear infinite;
+        }
+
+        @keyframes matrix-fall {
+            0% { top: -100px; opacity: 1; }
+            100% { top: 100vh; opacity: 0; }
+        }
+
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch-text::before {
+            animation: glitch-1 0.5s infinite;
+            color: #ff0000;
+            z-index: -1;
+        }
+
+        .glitch-text::after {
+            animation: glitch-2 0.5s infinite;
+            color: #00ffff;
+            z-index: -2;
+        }
+
+        @keyframes glitch-1 {
+            0%, 14%, 15%, 49%, 50%, 99%, 100% { transform: translate(0); }
+            15%, 49% { transform: translate(-2px, 2px); }
+        }
+
+        @keyframes glitch-2 {
+            0%, 20%, 21%, 62%, 63%, 99%, 100% { transform: translate(0); }
+            21%, 62% { transform: translate(2px, -2px); }
+        }
+
+        .stock-prices {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #00ff00;
+            padding: 20px;
+            border-radius: 5px;
+            z-index: 100;
+        }
+
+        .stock-item {
+            color: #00ff00;
+            margin: 10px 0;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .stock-up { color: #00ff00; }
+        .stock-down { color: #ff0000; }
+    </style>
+</head>
+<body>
+    <div class="wall-street-container">
+        <!-- Ticker Tape -->
+        <div class="ticker-tape">
+            <div class="ticker-content">
+                <div class="ticker-item">DOW JONES: 2,722.42 ↑ +2.1%</div>
+                <div class="ticker-item">NASDAQ: 4,736.83 ↑ +1.8%</div>
+                <div class="ticker-item">S&P 500: 3,456.78 ↑ +1.5%</div>
+                <div class="ticker-item">GOLD: $1,234.56 ↑ +0.8%</div>
+                <div class="ticker-item">OIL: $67.89 ↓ -0.3%</div>
+                <div class="ticker-item">BITCOIN: $43,250.50 ↑ +2.1%</div>
+                <div class="ticker-item">ETHEREUM: $2,650.75 ↑ +1.8%</div>
+                <div class="ticker-item">TREASURY 10Y: 4.25% ↑ +0.1%</div>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <button class="back-btn" onclick="goBack()">← BACK TO DASHBOARD</button>
+            <h1>ART OF WAR</h1>
+        </div>
+
+        <!-- Video Container -->
+        <div class="video-container">
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://www.youtube.com/embed/-TLCaDbBv_s?autoplay=1&mute=1&controls=1&showinfo=0&rel=0" 
+                    title="Art of War Video"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Matrix Rain Effect -->
+        <div class="matrix-rain" id="matrixRain"></div>
+
+        <!-- Stock Prices Sidebar -->
+        <div class="stock-prices">
+            <div class="stock-item stock-up">AAPL: $189.25 ↑</div>
+            <div class="stock-item stock-up">MSFT: $378.91 ↑</div>
+            <div class="stock-item stock-down">GOOGL: $142.67 ↓</div>
+            <div class="stock-item stock-up">AMZN: $155.23 ↑</div>
+            <div class="stock-item stock-up">TSLA: $248.45 ↑</div>
+            <div class="stock-item stock-down">META: $312.18 ↓</div>
+        </div>
+    </div>
+
+    <script>
+        // Matrix rain effect
+        function createMatrixRain() {
+            const matrixContainer = document.getElementById('matrixRain');
+            const characters = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+            
+            for (let i = 0; i < 50; i++) {
+                const column = document.createElement('div');
+                column.className = 'matrix-column';
+                column.style.left = Math.random() * 100 + '%';
+                column.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                column.style.animationDelay = Math.random() * 2 + 's';
+                
+                let text = '';
+                for (let j = 0; j < 20; j++) {
+                    text += characters[Math.floor(Math.random() * characters.length)] + '<br>';
+                }
+                column.innerHTML = text;
+                
+                matrixContainer.appendChild(column);
+            }
+        }
+
+        // Update stock prices
+        function updateStockPrices() {
+            const stocks = document.querySelectorAll('.stock-item');
+            stocks.forEach(stock => {
+                const isUp = Math.random() > 0.5;
+                const change = (Math.random() * 5).toFixed(2);
+                const price = parseFloat(stock.textContent.split('$')[1].split(' ')[0]);
+                const newPrice = isUp ? price + parseFloat(change) : price - parseFloat(change);
+                
+                stock.className = `stock-item ${isUp ? 'stock-up' : 'stock-down'}`;
+                stock.textContent = stock.textContent.replace(/\$[\d.]+/, `$${newPrice.toFixed(2)}`);
+                stock.textContent = stock.textContent.replace(/[↑↓]/, isUp ? '↑' : '↓');
+            });
+        }
+
+        // Go back to main dashboard
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        // Initialize effects
+        document.addEventListener('DOMContentLoaded', () => {
+            createMatrixRain();
+            setInterval(updateStockPrices, 3000);
+        });
+    </script>
+</body>
+</html>
